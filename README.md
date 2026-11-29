@@ -1,3 +1,11 @@
+# Abdulwahab Alnassar — Masar project
+
+[My project write-up](student/PROJECT_README.md) · [Executed Day 1 notebook](day01/STUDENT.ipynb) · [Day 1 reflection](student/day01/REFLECTION.md) · [Personal Colab copy](https://colab.research.google.com/drive/1PycKoD31gVU4W0dz3OIrsjJysdjgOtEQ)
+
+Day 1 complete: 144 Bronze trip receipts, 72 unique trips, 6 drivers and 216 GPS events. Lab 01 and Lab 02 checks passed in Google Colab. The continuation archive is saved in Drive under `Masar_Project/day01_handoff.zip`. Days 2–5 have not been completed.
+
+---
+
 # Masar
 ## Modern Data Engineering for AI Systems
 
