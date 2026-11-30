@@ -3,8 +3,7 @@
 Use a layered Mini-Lakehouse with Delta tables and separate compute/storage.
 Spark runs in the Colab CPU runtime. Active Delta writes use runtime-local storage;
 completed handoff archives are copied to Drive. GitHub holds code and readable evidence.
-Bronze retains raw deliveries, Silver will standardize and deduplicate trips, and Gold will
-serve BI and AI outputs. Only Bronze is implemented at this Day 1 checkpoint.
+Bronze retains raw deliveries. Silver standardizes and deduplicates trips. Gold will serve BI and AI outputs.
 Alternatives considered: a warehouse for curated reporting and a plain data lake of files.
 ## Reason and evidence
 The transport sources include CSV records and raw GPS JSON. Delta adds transactional
@@ -24,3 +23,6 @@ Reconsider scheduling for continuous availability or workloads near/above
 23.25 hours/day. Provider cost and production
 sizing were not measured. The sources are synthetic; real GPS data would require
 restricted access, a justified purpose and a retention policy.
+
+## Day 2 Silver merge
+Use one validated candidate per trip_id and merge on that key. Include late arrivals using their ingestion time while keeping the local trip date for reporting. Native readback found 150 receipts and 75 business trips after replay. See the [Silver report](results/day02/day01_bronze_3hbm9xz1/reports/day02_silver.json).

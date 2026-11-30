@@ -1,0 +1,89 @@
+{
+  "artifacts": {
+    "drivers": {
+      "commits": [
+        {
+          "path": "mini_lakehouse/bronze/drivers/_delta_log/00000000000000000000.json",
+          "sha256": "4d44659c9f38d426eefab8175d9812cb67f103b0465d741e7d99f9e318a6a3b4"
+        }
+      ],
+      "data_files": [
+        {
+          "path": "mini_lakehouse/bronze/drivers/part-00000-5665f2ee-64b3-412c-94a2-b0948a194a5b-c000.snappy.parquet",
+          "sha256": "d5159c8dc3cd4eb3ef1f9abb2d07e7d86645b5bd8997b836b868f1e450cc79d1"
+        }
+      ]
+    },
+    "gps_events": {
+      "commits": [
+        {
+          "path": "mini_lakehouse/bronze/gps_events/_delta_log/00000000000000000000.json",
+          "sha256": "18390055226c429af6b8b52201d91a95c86504c090a841582eb0313a390ea48d"
+        }
+      ],
+      "data_files": [
+        {
+          "path": "mini_lakehouse/bronze/gps_events/part-00000-fd33f667-d705-4bb8-8ad8-eef3ab0df949-c000.snappy.parquet",
+          "sha256": "7019a2c0a2bf9020887d468e289be8859dd55b9cf744fd2d22db45cb4f589641"
+        }
+      ]
+    },
+    "trips": {
+      "commits": [
+        {
+          "path": "mini_lakehouse/bronze/trips/_delta_log/00000000000000000000.json",
+          "sha256": "785966282bddf8400ccab3212d616dcd8a420fcddeef961768774f2af8430ebc"
+        },
+        {
+          "path": "mini_lakehouse/bronze/trips/_delta_log/00000000000000000001.json",
+          "sha256": "331a6bdc77b675ee225becb3e8397ba04132c5f5c88379a85e7b0b6f5bc41c58"
+        }
+      ],
+      "data_files": [
+        {
+          "path": "mini_lakehouse/bronze/trips/part-00000-4e2fab14-f084-4565-8fb3-b215dd039013-c000.snappy.parquet",
+          "sha256": "eb84a2466571cf4d6fd0f50f28bb988c5db41007ffc8810d60ee3f13dcfa96bc"
+        },
+        {
+          "path": "mini_lakehouse/bronze/trips/part-00000-e45a4be5-060d-46c0-942a-3bd0359d10aa-c000.snappy.parquet",
+          "sha256": "122df20952b807748d16d2739ac7c6049f68fc618e3778b668efdba80d94466a"
+        }
+      ]
+    }
+  },
+  "batch_counts": {
+    "base_001": 72,
+    "replay_002": 72
+  },
+  "business_trip_count": 72,
+  "checks": {
+    "base_csv_columns_are_strings": true,
+    "business_trip_count_unchanged": true,
+    "expected_totals": true,
+    "initial_snapshot_retained": true,
+    "payloads_and_source_hashes_preserved": true,
+    "real_delta_files_present": true,
+    "two_trip_deliveries": true
+  },
+  "counts": {
+    "drivers": 6,
+    "gps_events": 216,
+    "trips": 144
+  },
+  "dataset_manifest_sha256": "20a7e45bed2980b9394c10e8532da3b9f40f614366bb2df26a88610253e768e3",
+  "engine_executed": true,
+  "payload_digests": {
+    "drivers": {
+      "base_001": "baaf08b220bbb75cc9ca190dd4e80395f05baca4e30405ed0dbfe6702bf6f288"
+    },
+    "gps_events": {
+      "base_001": "dac4f2111d88abae3aa489bd7788b7ccb03b8e259c21c814e2c5a8c29c3a8db2"
+    },
+    "trips": {
+      "base_001": "7257378390b1239dd31bb94fb9f8277f0bba15044b797f639cd31a094dd966ba",
+      "replay_002": "7257378390b1239dd31bb94fb9f8277f0bba15044b797f639cd31a094dd966ba"
+    }
+  },
+  "scope": "DAY01_BRONZE_ENGINE",
+  "spark_version": "3.5.8"
+}

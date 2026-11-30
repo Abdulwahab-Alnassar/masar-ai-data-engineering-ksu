@@ -2,7 +2,11 @@
 
 [My project write-up](student/PROJECT_README.md) · [Executed Day 1 notebook](day01/STUDENT.ipynb) · [Day 1 reflection](student/day01/REFLECTION.md) · [Personal Colab copy](https://colab.research.google.com/drive/1PycKoD31gVU4W0dz3OIrsjJysdjgOtEQ)
 
-Day 1 complete: 144 Bronze trip receipts, 72 unique trips, 6 drivers and 216 GPS events. Lab 01 and Lab 02 checks passed in Google Colab. The continuation archive is saved in Drive under `Masar_Project/day01_handoff.zip`. Days 2–5 have not been completed.
+Day 1 complete: 144 Bronze trip receipts, 72 unique trips, 6 drivers and 216 GPS events. Lab 01 and Lab 02 checks passed in Google Colab. The continuation archive is saved in Drive under `Masar_Project/day01_handoff.zip`.
+
+Day 2 completed in Colab. Silver contains 75 trips totaling SAR 1,875.60, and Bronze contains 150 trip receipts after replay. All five Silver scenarios and four native dbt phases passed. The cumulative handoff is in Drive at `Masar_Project/day02_handoff.zip`.
+
+[Executed Day 2 notebook](day02/STUDENT.ipynb) · [Lab 03 notes](student/day02/LAB03_NOTES.md) · [Day 2 reflection](student/day02/REFLECTION.md) · [Observed metrics](student/results/day02/day02_metrics.json)
 
 ---
 
