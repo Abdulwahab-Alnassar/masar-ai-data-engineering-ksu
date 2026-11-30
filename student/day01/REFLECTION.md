@@ -14,4 +14,4 @@ Lab 01 observed 144 receipts and 72 distinct trip_id values, 6 drivers and 216 G
 
 ## What I corrected after discussion
 
-No correction recorded. The explanation is supported by the observed receipt and distinct-trip counts.
+Compared with the model answer on slide 20. No correction needed. The run showed 144 Bronze receipts for 72 distinct trips, and the batch IDs and source metadata preserve the history of both deliveries.
