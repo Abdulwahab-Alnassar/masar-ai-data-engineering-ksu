@@ -14,4 +14,4 @@ PySpark read back 75 Silver trips totaling SAR 1875.60 and 150 Bronze receipts. 
 
 ## What I corrected after discussion
 
-[Add a correction if needed, keeping your first answer.]
+Compared with the model answer on slide 20. No correction needed. When the late file was delivered under a new batch ID, Bronze increased from 147 to 150 receipts. Silver stayed at 75 trips because the replay carried the same `trip_id` values and the same trip data.
