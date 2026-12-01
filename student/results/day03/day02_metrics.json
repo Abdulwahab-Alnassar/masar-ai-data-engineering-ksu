@@ -1,0 +1,21 @@
+{
+  "dataset": "MASAR_SMALL_V1",
+  "day": 2,
+  "metrics": {
+    "bronze_trip_receipts": 150,
+    "dbt_phase_rows": [
+      72,
+      72,
+      75,
+      75
+    ],
+    "silver_trips": 75,
+    "total_fare_sar": "1875.60",
+    "trips_by_local_date": {
+      "2026-06-01": 27,
+      "2026-06-02": 24,
+      "2026-06-03": 24
+    }
+  },
+  "schema_version": "1.0"
+}

@@ -8,6 +8,10 @@ Day 2 completed in Colab. Silver contains 75 trips totaling SAR 1,875.60, and Br
 
 [Executed Day 2 notebook](day02/STUDENT.ipynb) · [Lab 03 notes](student/day02/LAB03_NOTES.md) · [Day 2 reflection](student/day02/REFLECTION.md) · [Observed metrics](student/results/day02/day02_metrics.json)
 
+Day 3 completed in Colab from the Day 2 handoff. The approved correction changed SYN_T0001 from SAR 18.00 to SAR 23.00. Silver retained 75 trips totaling SAR 1,880.60. Both Delta labs passed, and the cumulative handoff is available in Drive at `Masar_Project/day03_handoff.zip`.
+
+[Executed Day 3 notebook](day03/STUDENT.ipynb) · [Lab 04 notes](student/day03/LAB04_NOTES.md) · [Day 3 reflection](student/day03/REFLECTION.md) · [Observed metrics](student/results/day03/day03_metrics.json)
+
 ---
 
 # Masar
