@@ -1,73 +1,46 @@
-# Abdulwahab Alnassar — Masar project
+# Masar Mini-Lakehouse
 
-[My project write-up](student/PROJECT_README.md) · [Executed Day 1 notebook](day01/STUDENT.ipynb) · [Day 1 reflection](student/day01/REFLECTION.md) · [Personal Colab copy](https://colab.research.google.com/drive/1PycKoD31gVU4W0dz3OIrsjJysdjgOtEQ)
+A transport-data pipeline that preserves raw deliveries, reconciles trip fares, and validates data before it reaches analytics.
 
-Day 1 complete: 144 Bronze trip receipts, 72 unique trips, 6 drivers and 216 GPS events. Lab 01 and Lab 02 checks passed in Google Colab. The continuation archive is saved in Drive under `Masar_Project/day01_handoff.zip`.
+**Abdulwahab Alnassar** · Modern Data Engineering for AI Systems · SDAIA Academy / King Saud University
 
-Day 2 completed in Colab. Silver contains 75 trips totaling SAR 1,875.60, and Bronze contains 150 trip receipts after replay. All five Silver scenarios and four native dbt phases passed. The cumulative handoff is in Drive at `Masar_Project/day02_handoff.zip`.
+[![Open the executed Day 4 notebook in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Abdulwahab-Alnassar/masar-ai-data-engineering-ksu/blob/main/day04/STUDENT.ipynb)
 
-[Executed Day 2 notebook](day02/STUDENT.ipynb) · [Lab 03 notes](student/day02/LAB03_NOTES.md) · [Day 2 reflection](student/day02/REFLECTION.md) · [Observed metrics](student/results/day02/day02_metrics.json)
+[Project write-up](student/PROJECT_README.md) · [Lab evidence](#lab-evidence) · [Run in Colab](#run-in-colab)
 
-Day 3 completed in Colab from the Day 2 handoff. The approved correction changed SYN_T0001 from SAR 18.00 to SAR 23.00. Silver retained 75 trips totaling SAR 1,880.60. Both Delta labs passed, and the cumulative handoff is available in Drive at `Masar_Project/day03_handoff.zip`.
+![Masar results from Days 1–4. The run approved 75 trips totaling SAR 1,880.60 and captured 217 distinct GPS events from 219 Kafka receipts. The quality gate rejected the 82-row candidate and quarantined seven records.](docs/media/masar-run-evidence.png)
 
-[Executed Day 3 notebook](day03/STUDENT.ipynb) · [Lab 04 notes](student/day03/LAB04_NOTES.md) · [Day 3 reflection](student/day03/REFLECTION.md) · [Observed metrics](student/results/day03/day03_metrics.json)
+## What the run demonstrated
 
+| Scenario | Observed result | Run evidence |
+|---|---|---|
+| Kafka restart and replay | Restarting from the same checkpoint held both counts at 216. Replay added two deliveries without adding event IDs. One late event brought the final counts to **219 receipts and 217 distinct events**. | [Streaming report](student/results/day04/day01_bronze_3hbm9xz1/reports/day04_stream_latest.json) |
+| Quality gate | Great Expectations rejected the **82-row batch**. The row policy quarantined **7** records with reasons, and the remaining **75** passed a separate validation. | [Quality report](student/results/day04/day01_bronze_3hbm9xz1/reports/day04_quality_latest.json) |
+| Fare correction | Delta Lake recorded an approved fare change from **SAR 18.00 to SAR 23.00**. The approved snapshot kept the same 75 corrected trips and totaled **SAR 1,880.60**. | [Delta transactions](student/results/day03/day01_bronze_3hbm9xz1/reports/day03_transactions.json) |
 
-Day 4 completed in Colab from the verified Day 3 handoff. Kafka and Spark recorded 219 receipts for 217 distinct events, and the checkpoint restart preserved the counts. Great Expectations rejected the 82-row batch. The row policy quarantined seven records, and a second validation approved 75 trips with the same business-content hash as corrected Day 3 Silver. The cumulative handoff is saved in Drive at `Masar_Project/day04_handoff.zip` for Day 5.
+## Lab evidence
 
-[Executed Day 4 notebook](day04/STUDENT.ipynb) · [Lab 05 notes](student/day04/LAB05_NOTES.md) · [Lab 06 notes](student/day04/LAB06_NOTES.md) · [Day 4 reflection](student/day04/REFLECTION.md) · [Governance](student/GOVERNANCE.md) · [Observed metrics](student/results/day04/day04_metrics.json)
+| Day | What the project added | Notebook | Notes and reflection |
+|:--|:--|:--|:--|
+| 1 | Bronze ingestion, source evidence and scan comparison | [Executed notebook](day01/STUDENT.ipynb) | [Ingestion](student/day01/LAB01_NOTES.md) · [Scan](student/day01/LAB02_NOTES.md) · [Reflection](student/day01/REFLECTION.md) |
+| 2 | Typed Silver, late arrivals and native dbt validation | [Executed notebook](day02/STUDENT.ipynb) | [Silver and dbt](student/day02/LAB03_NOTES.md) · [Reflection](student/day02/REFLECTION.md) |
+| 3 | Delta corrections, constraints and recovery drill | [Executed notebook](day03/STUDENT.ipynb) | [Transactions and recovery](student/day03/LAB04_NOTES.md) · [Reflection](student/day03/REFLECTION.md) |
+| 4 | Kafka streaming, a quality gate and governance | [Executed notebook](day04/STUDENT.ipynb) | [Streaming](student/day04/LAB05_NOTES.md) · [Quality](student/day04/LAB06_NOTES.md) · [Reflection](student/day04/REFLECTION.md) |
+| 5 | Gold data products, BI, AI features and release recovery | [Course notebook](day05/STUDENT.ipynb) | Pending |
 
----
+The [project write-up](student/PROJECT_README.md) maps the source-to-Silver pipeline and explains where Day 5 will use the approved trip and GPS snapshots.
 
-# Masar
-## Modern Data Engineering for AI Systems
+## Run in Colab
 
-**SDA-DSC-214 · King Saud University students · Instructor: Meaad Al-Marri**
+1. Open the day's notebook and save a personal copy to Google Drive.
+2. Select a CPU runtime with Python 3.12. The setup cell checks the Java and package versions.
+3. Starting with Day 2, restore the previous day's handoff from `MyDrive/Masar_Project/`. Day 5 resumes from `day04_handoff.zip`.
+4. Run the cells in order and save the executed notebook, evidence ZIP and next handoff.
 
-Build one Mini-Lakehouse across five evenings. You will keep raw data, produce trusted trip records, apply corrections, ingest events, reject defective data and serve AI/BI consumers. Run every lab in **Google Colab** and save your work to **your own GitHub repository each day**.
+[Runtime setup](docs/SETUP.md) · [GitHub and Drive workflow](docs/GIT_WORKFLOW.md)
 
-[Open the learning portal](https://almiyead-rgb.github.io/masar-ai-data-engineering-ksu/) · [Start here](docs/START_HERE.md) · [Project brief](project/README.md) · [Compare results](docs/EXPECTED_OUTPUTS.md) · [Submit your project](project/SUBMISSION.md)
+## Course materials
 
-## Your five-day route
+Developed as part of **Modern Data Engineering for AI Systems (SDA-DSC-214)** at [SDAIA Academy](https://github.com/SDAIAAcademy), using course materials by **Meaad Al-Marri**. #SDAIAAcademy
 
-| Day | What you add to your project | Labs | Slides | Colab |
-|---|---|---|---:|---|
-| [1](day01/README.md) | Architecture, source evidence and Bronze | 01 + 02 | [20](slides/day01.md) | [Open Day 1](https://colab.research.google.com/github/almiyead-rgb/masar-ai-data-engineering-ksu/blob/main/day01/STUDENT.ipynb) |
-| [2](day02/README.md) | ELT, trusted Silver and dbt | 03 | [20](slides/day02.md) | [Open Day 2](https://colab.research.google.com/github/almiyead-rgb/masar-ai-data-engineering-ksu/blob/main/day02/STUDENT.ipynb) |
-| [3](day03/README.md) | Delta corrections, constraints and history | 04 | [20](slides/day03.md) | [Open Day 3](https://colab.research.google.com/github/almiyead-rgb/masar-ai-data-engineering-ksu/blob/main/day03/STUDENT.ipynb) |
-| [4](day04/README.md) | Kafka, quality, observability and governance | 05 + 06 | [20](slides/day04.md) | [Open Day 4](https://colab.research.google.com/github/almiyead-rgb/masar-ai-data-engineering-ksu/blob/main/day04/STUDENT.ipynb) |
-| [5](day05/README.md) | Gold, AI/BI, recovery and final delivery | 07 + 08 | [20](slides/day05.md) | [Open Day 5](https://colab.research.google.com/github/almiyead-rgb/masar-ai-data-engineering-ksu/blob/main/day05/STUDENT.ipynb) |
-
-Each evening runs **17:00–21:00, Asia/Riyadh**: 150 minutes of explanation and demonstrations, one 60-minute lab, and two 15-minute prayer breaks. The instructor adjusts both prayer-break positions for the actual course dates. The lab time is a planning allocation, not a student deadline or a completion requirement. This gives 20 scheduled hours and 17.5 learning hours. Activities, questions and answers are included in the 20 slides for each day.
-
-## What you will build
-
-Masar uses a small, fixed, synthetic dataset for a fictional transport company. Repeated deliveries, late records and approved corrections make its reports disagree unless the pipeline handles them explicitly. Your project uses **PySpark, Delta Lake, dbt, Kafka and Great Expectations** to produce traceable tables and reusable analytics inputs.
-
-The final products reconcile **75 trips, SAR 1,880.60 and 217 distinct location events**. You also create three historical AI-feature rows; unobserved future labels remain `NULL`. These are expected values for this training fixture, not operational statistics or a trained-model result. [Read the output contracts](day05/DATA_PRODUCTS.md).
-
-## How you work every day
-
-1. Read the day's concepts and watch the demonstration.
-2. Open the daily notebook in Colab and restore your previous state when needed.
-3. Complete the small code/decision tasks, run the real components and inspect their outputs.
-4. Write your answer before revealing the model answer; add an observed result as evidence.
-5. Save the executed notebook, your notes and small reports to GitHub. Keep the full handoff archive on Drive for the next session.
-
-A notebook save does not back up all files in the Colab runtime. Follow the [daily GitHub and Drive workflow](docs/GIT_WORKFLOW.md).
-
-## Assessment and certificates
-
-Your cumulative project is marked **out of 100**. **Attend all five days and earn at least 70 points to pass.** If you attend all five days but do not submit a project, or score below 70, you receive an **attendance certificate only**. A project awaiting assessment remains pending. Fewer than five attended days does not meet the completion requirement; the organizer confirms any attendance-certificate eligibility for that case.
-
-[Project rubric](assessment/RUBRIC.md) · [Certificate policy](assessment/CERTIFICATES.md) · [Learning outcomes and evidence](docs/ALIGNMENT.md)
-
-## Compare evidence accurately
-
-[Expected outputs](docs/EXPECTED_OUTPUTS.md) describe the fixed scenario. [Execution evidence](docs/VERIFICATION.md) states which environment actually ran the code. Compare your own saved results with both. Different timings, session paths and run IDs are normal; counts, business values and rejection decisions must satisfy their contracts.
-
-## Course credit
-
-Developed for **Modern Data Engineering for AI Systems (SDA-DSC-214)**, with course materials by **Meaad Al-Marri**, based on [the original Masar repository](https://github.com/almiyead-rgb/masar-modern-data-engineering). Preserve this attribution in your project. Include [SDAIA Academy](https://github.com/SDAIAAcademy) and `#SDAIAAcademy` in your final README and submission message.
-
-[Data dictionary](data/DICTIONARY.md) · [Troubleshooting](docs/TROUBLESHOOTING.md) · [Primary sources](docs/SOURCES.md)
+[Learning portal](https://almiyead-rgb.github.io/masar-ai-data-engineering-ksu/) · [Course repository](https://github.com/almiyead-rgb/masar-ai-data-engineering-ksu) · [Original Masar materials](https://github.com/almiyead-rgb/masar-modern-data-engineering) · [Project brief](project/README.md) · [Rubric](assessment/RUBRIC.md) · [Submission guide](project/SUBMISSION.md)
