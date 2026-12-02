@@ -12,6 +12,11 @@ Day 3 completed in Colab from the Day 2 handoff. The approved correction changed
 
 [Executed Day 3 notebook](day03/STUDENT.ipynb) · [Lab 04 notes](student/day03/LAB04_NOTES.md) · [Day 3 reflection](student/day03/REFLECTION.md) · [Observed metrics](student/results/day03/day03_metrics.json)
 
+
+Day 4 completed in Colab from the verified Day 3 handoff. Kafka and Spark recorded 219 receipts for 217 distinct events, and the checkpoint restart preserved the counts. Great Expectations rejected the 82-row batch. The row policy quarantined seven records, and a second validation approved 75 trips with the same business-content hash as corrected Day 3 Silver. The cumulative handoff is saved in Drive at `Masar_Project/day04_handoff.zip` for Day 5.
+
+[Executed Day 4 notebook](day04/STUDENT.ipynb) · [Lab 05 notes](student/day04/LAB05_NOTES.md) · [Lab 06 notes](student/day04/LAB06_NOTES.md) · [Day 4 reflection](student/day04/REFLECTION.md) · [Governance](student/GOVERNANCE.md) · [Observed metrics](student/results/day04/day04_metrics.json)
+
 ---
 
 # Masar

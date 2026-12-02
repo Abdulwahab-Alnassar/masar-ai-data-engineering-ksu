@@ -1,0 +1,22 @@
+{
+  "data": {
+    "asset": {
+      "id": "e232fc81-aace-4822-8812-7a4d7e7d3a62",
+      "name": "silver_trips_snapshot"
+    },
+    "batch_definition": {
+      "id": "eec4a76d-2b28-479d-bf3c-ac54df3e5017",
+      "name": "whole_snapshot"
+    },
+    "datasource": {
+      "id": "2af3dfb4-1856-4f55-a13c-25aa1c86d8d2",
+      "name": "masar_silver"
+    }
+  },
+  "id": "dbafb0c5-6ecf-4a9b-b294-69ce412783ba",
+  "name": "validate_mixed",
+  "suite": {
+    "id": "5d8d9ec8-b82f-4d43-93ef-b4e8c696012c",
+    "name": "masar_silver_quality_v1"
+  }
+}
