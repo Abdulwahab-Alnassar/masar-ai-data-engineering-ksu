@@ -1,6 +1,6 @@
 # Masar Mini-Lakehouse · Project write-up
 
-**Abdulwahab Alnassar** · Days 1–4 executed in Google Colab
+**Abdulwahab Alnassar** · Days 1–5 executed in Google Colab
 
 [Repository overview](../README.md) · [Run evidence](#observed-results) · [Resume in Colab](#reproduce-or-resume)
 
@@ -20,8 +20,8 @@ flowchart TD
     GPS["GPS event fixtures"] --> Kafka["Kafka · topic, partition and offset"]
     Kafka --> Stream["Spark · checkpoint and raw Delta"]
     Stream --> Events["Distinct GPS events by event_id"]
-    Approved -.-> Gold["Day 5 · Gold for BI and AI"]
-    Events -.-> Gold
+    Approved --> Gold["Gold release · BI and AI products"]
+    Events --> Gold
 ```
 
 - **PySpark and Delta Lake** store raw deliveries, produce typed tables, and record the fare correction and recovery checks.
@@ -44,7 +44,26 @@ flowchart TD
 | Streaming | The four phases yielded 216, 216, 218 and 219 receipts, and 216, 216, 216 and 217 event IDs. | [Checkpoint and offset report](results/day04/day01_bronze_3hbm9xz1/reports/day04_stream_latest.json) |
 | Quality gate | Rejected 82 rows as a batch, quarantined 7 and approved 75 after revalidation. The approved business-data hash matched corrected Day 3 Silver. | [Validation and quarantine report](results/day04/day01_bronze_3hbm9xz1/reports/day04_quality_latest.json) · [Metrics](results/day04/day04_metrics.json) |
 
-[Day 1 reflection](day01/REFLECTION.md) · [Day 2 reflection](day02/REFLECTION.md) · [Day 3 reflection](day03/REFLECTION.md) · [Day 4 reflection](day04/REFLECTION.md)
+[Day 1 reflection](day01/REFLECTION.md) · [Day 2 reflection](day02/REFLECTION.md) · [Day 3 reflection](day03/REFLECTION.md) · [Day 4 reflection](day04/REFLECTION.md) · [Day 5 reflection](day05/REFLECTION.md)
+
+## Gold, BI and AI delivery
+
+The validated release reconciled **75 trips**, **SAR 1880.60** and
+**217 distinct GPS events**. The recovery drill reproduced all eight table hashes
+after blocking an intentionally failed candidate. The three future targets remain unobserved.
+
+| Product | Rows | Export |
+|:--|--:|:--|
+| `ai.zone_hourly_features` | 3 | [CSV](results/day05/day01_bronze_3hbm9xz1/reports/serving/f044294213f04dc2973ab92792539414/ai_zone_hourly_features.csv) |
+| `ai.zone_hourly_labels` | 3 | [CSV](results/day05/day01_bronze_3hbm9xz1/reports/serving/f044294213f04dc2973ab92792539414/ai_zone_hourly_labels.csv) |
+| `bi.dim_date` | 3 | [CSV](results/day05/day01_bronze_3hbm9xz1/reports/serving/f044294213f04dc2973ab92792539414/bi_dim_date.csv) |
+| `bi.dim_driver` | 6 | [CSV](results/day05/day01_bronze_3hbm9xz1/reports/serving/f044294213f04dc2973ab92792539414/bi_dim_driver.csv) |
+| `bi.dim_zone` | 3 | [CSV](results/day05/day01_bronze_3hbm9xz1/reports/serving/f044294213f04dc2973ab92792539414/bi_dim_zone.csv) |
+| `bi.fact_trips` | 75 | [CSV](results/day05/day01_bronze_3hbm9xz1/reports/serving/f044294213f04dc2973ab92792539414/bi_fact_trips.csv) |
+| `gold.driver_daily` | 18 | [CSV](results/day05/day01_bronze_3hbm9xz1/reports/serving/f044294213f04dc2973ab92792539414/gold_driver_daily.csv) |
+| `gold.zone_hourly_demand` | 75 | [CSV](results/day05/day01_bronze_3hbm9xz1/reports/serving/f044294213f04dc2973ab92792539414/gold_zone_hourly_demand.csv) |
+
+[Product grains and keys](../day05/DATA_PRODUCTS.md) · [Release manifest](results/day05/day01_bronze_3hbm9xz1/mini_lakehouse/serving_releases/df375ef85bf44e6ba14c60bb64ef9f4c/release.json) · [Recovery](results/day05/day01_bronze_3hbm9xz1/reports/day05_recovery.json) · [BI and AI reconciliation](results/day05/day01_bronze_3hbm9xz1/reports/day05_serving_latest.json)
 
 ## Reproduce or resume
 
@@ -58,7 +77,7 @@ Use Google Colab's CPU runtime with Python 3.12 and Java 17. Start with a person
 | [Day 4 · Streaming and quality](../day04/STUDENT.ipynb) | `day03_handoff.zip` |
 | [Day 5 · Gold and delivery](../day05/STUDENT.ipynb) | `day04_handoff.zip` |
 
-The archives live under `MyDrive/Masar_Project/`. The Day 4 handoff was verified in a fresh workspace. Day 5 delivery is pending. [Save and resume workflow](../docs/GIT_WORKFLOW.md)
+The archives live under `MyDrive/Masar_Project/`. The Day 4 handoff was verified in a fresh workspace. The final release and handoff complete the five-day run. [Save and resume workflow](../docs/GIT_WORKFLOW.md)
 
 ## Dataset and limits
 
