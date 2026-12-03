@@ -1,6 +1,6 @@
 # Masar Mini-Lakehouse · Project write-up
 
-**Abdulwahab Alnassar** · Days 1–5 executed in Google Colab
+**Abdulwahab Alnassar** · [Days 1–5 in one Colab notebook](https://colab.research.google.com/github/Abdulwahab-Alnassar/masar-ai-data-engineering-ksu/blob/main/Masar_Project.ipynb)
 
 [Repository overview](../README.md) · [Observed results](#observed-results) · [Rubric evidence](#rubric-evidence) · [Resume in Colab](#reproduce-or-resume)
 
@@ -76,17 +76,9 @@ The recovery drill preserved the previous release after a deliberate failure and
 
 ## Reproduce or resume
 
-Use Google Colab's CPU runtime with Python 3.12 and Java 17. Start with a personal copy and run the setup cell to confirm the environment. The starting course checkout recorded on Day 1 was `e5d3d6977e9ae159b2df23e6d41625fd1029131f`. [Environment evidence](day01/LAB01_NOTES.md) · [Setup guide](../docs/SETUP.md)
+Open [Masar_Project.ipynb](../Masar_Project.ipynb) in [Colab](https://colab.research.google.com/github/Abdulwahab-Alnassar/masar-ai-data-engineering-ksu/blob/main/Masar_Project.ipynb) to view all five sections. The displayed outputs come from the original Colab executions. For a fresh run, use a new CPU runtime with Python 3.12 and run from the top. The notebook checks each completed stage before continuing to the next in the same runtime.
 
-| Notebook | Archive to restore in a fresh session |
-|:--|:--|
-| [Day 1 · Bronze and scans](../day01/STUDENT.ipynb) | Start with the supplied dataset |
-| [Day 2 · Silver and dbt](../day02/STUDENT.ipynb) | `day01_handoff.zip` |
-| [Day 3 · Delta transactions](../day03/STUDENT.ipynb) | `day02_handoff.zip` |
-| [Day 4 · Streaming and quality](../day04/STUDENT.ipynb) | `day03_handoff.zip` |
-| [Day 5 · Gold and delivery](../day05/STUDENT.ipynb) | `day04_handoff.zip` |
-
-The archives live under `MyDrive/Masar_Project/`. On Day 5, the notebook restored the Day 4 archive into a separate workspace, then restored the final archive into a fresh folder and verified the selected release manifest and eight CSV hashes. [Save and resume workflow](../docs/GIT_WORKFLOW.md)
+The original daily runs used `MyDrive/Masar_Project/` to transfer state between sessions. Day 5 restored the final archive into a new folder and verified the release manifest and eight CSV hashes. [Recorded runtime and source checkout](day01/LAB01_NOTES.md) · [Setup guide](../docs/SETUP.md)
 
 ## Rubric evidence
 

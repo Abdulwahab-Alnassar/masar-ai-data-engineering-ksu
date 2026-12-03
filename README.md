@@ -4,7 +4,7 @@ An end-to-end mini-lakehouse for synthetic transport data. It turns trip files a
 
 **Abdulwahab Alnassar** · Modern Data Engineering for AI Systems · SDAIA Academy / King Saud University
 
-[![Open the executed Day 5 notebook in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Abdulwahab-Alnassar/masar-ai-data-engineering-ksu/blob/main/day05/STUDENT.ipynb)
+[![Open the complete Masar project in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Abdulwahab-Alnassar/masar-ai-data-engineering-ksu/blob/main/Masar_Project.ipynb)
 
 [Technical write-up](student/PROJECT_README.md) · [Rubric evidence](student/PROJECT_README.md#rubric-evidence) · [Run in Colab](#run-in-colab)
 
@@ -23,22 +23,20 @@ An end-to-end mini-lakehouse for synthetic transport data. It turns trip files a
 
 ## Lab evidence
 
-| Day | What the project added | Notebook | Notes and reflection |
-|:--|:--|:--|:--|
-| 1 | Bronze ingestion, source evidence and scan comparison | [Executed notebook](day01/STUDENT.ipynb) · [Colab](https://colab.research.google.com/github/Abdulwahab-Alnassar/masar-ai-data-engineering-ksu/blob/main/day01/STUDENT.ipynb) | [Ingestion](student/day01/LAB01_NOTES.md) · [Scan](student/day01/LAB02_NOTES.md) · [Reflection](student/day01/REFLECTION.md) |
-| 2 | Typed Silver, late arrivals and native dbt validation | [Executed notebook](day02/STUDENT.ipynb) · [Colab](https://colab.research.google.com/github/Abdulwahab-Alnassar/masar-ai-data-engineering-ksu/blob/main/day02/STUDENT.ipynb) | [Silver and dbt](student/day02/LAB03_NOTES.md) · [Reflection](student/day02/REFLECTION.md) |
-| 3 | Delta corrections, constraints and recovery drill | [Executed notebook](day03/STUDENT.ipynb) · [Colab](https://colab.research.google.com/github/Abdulwahab-Alnassar/masar-ai-data-engineering-ksu/blob/main/day03/STUDENT.ipynb) | [Transactions and recovery](student/day03/LAB04_NOTES.md) · [Reflection](student/day03/REFLECTION.md) |
-| 4 | Kafka streaming, a quality gate and governance | [Executed notebook](day04/STUDENT.ipynb) · [Colab](https://colab.research.google.com/github/Abdulwahab-Alnassar/masar-ai-data-engineering-ksu/blob/main/day04/STUDENT.ipynb) | [Streaming](student/day04/LAB05_NOTES.md) · [Quality](student/day04/LAB06_NOTES.md) · [Reflection](student/day04/REFLECTION.md) |
-| 5 | Gold data products, BI, AI features and release recovery | [Executed notebook](day05/STUDENT.ipynb) · [Colab](https://colab.research.google.com/github/Abdulwahab-Alnassar/masar-ai-data-engineering-ksu/blob/main/day05/STUDENT.ipynb) | [Release recovery](student/day05/LAB07_NOTES.md) · [BI and AI](student/day05/LAB08_NOTES.md) · [Reflection](student/day05/REFLECTION.md) |
+| Day | What the project added | Notes and reflection |
+|:--|:--|:--|
+| 1 | Bronze ingestion, source evidence and scan comparison | [Ingestion](student/day01/LAB01_NOTES.md) · [Scan](student/day01/LAB02_NOTES.md) · [Reflection](student/day01/REFLECTION.md) |
+| 2 | Typed Silver, late arrivals and native dbt validation | [Silver and dbt](student/day02/LAB03_NOTES.md) · [Reflection](student/day02/REFLECTION.md) |
+| 3 | Delta corrections, constraints and recovery drill | [Transactions and recovery](student/day03/LAB04_NOTES.md) · [Reflection](student/day03/REFLECTION.md) |
+| 4 | Kafka streaming, a quality gate and governance | [Streaming](student/day04/LAB05_NOTES.md) · [Quality](student/day04/LAB06_NOTES.md) · [Reflection](student/day04/REFLECTION.md) |
+| 5 | Gold data products, BI, AI features and release recovery | [Release recovery](student/day05/LAB07_NOTES.md) · [BI and AI](student/day05/LAB08_NOTES.md) · [Reflection](student/day05/REFLECTION.md) |
 
 [Pipeline architecture](student/PROJECT_README.md#pipeline-architecture) · [Eight CSV exports](student/PROJECT_README.md#gold-bi-and-ai-delivery) · [Dataset and limits](student/PROJECT_README.md#dataset-and-limits)
 
 ## Run in Colab
 
-1. Start with Day 1 for a fresh run. Open the notebook in Colab and save a personal copy to Google Drive.
-2. Select a CPU runtime with Python 3.12. The setup cell checks the Java and package versions.
-3. Starting with Day 2, restore the previous day's handoff from `MyDrive/Masar_Project/`. Day 5 resumes from `day04_handoff.zip`.
-4. Run the cells in order and save the executed notebook, evidence ZIP and next handoff.
+Open [Masar_Project.ipynb](Masar_Project.ipynb) in [Google Colab](https://colab.research.google.com/github/Abdulwahab-Alnassar/masar-ai-data-engineering-ksu/blob/main/Masar_Project.ipynb). All five days are sections in this notebook. For a fresh run, select a new CPU runtime with Python 3.12 and run from the top. Each section verifies and reuses the previous day's workspace. The last section saves the evidence and handoff archives.
+
 
 [Runtime setup](docs/SETUP.md) · [GitHub and Drive workflow](docs/GIT_WORKFLOW.md)
 
