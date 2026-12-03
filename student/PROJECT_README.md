@@ -2,7 +2,7 @@
 
 **Abdulwahab Alnassar** · Days 1–5 executed in Google Colab
 
-[Repository overview](../README.md) · [Run evidence](#observed-results) · [Resume in Colab](#reproduce-or-resume)
+[Repository overview](../README.md) · [Observed results](#observed-results) · [Rubric evidence](#rubric-evidence) · [Resume in Colab](#reproduce-or-resume)
 
 ## Business problem
 
@@ -48,9 +48,18 @@ flowchart TD
 
 ## Gold, BI and AI delivery
 
-The validated release reconciled **75 trips**, **SAR 1880.60** and
-**217 distinct GPS events**. The recovery drill reproduced all eight table hashes
-after blocking an intentionally failed candidate. The three future targets remain unobserved.
+The validated release reconciled **75 trips**, **SAR 1,880.60** and **217 distinct GPS events**. The BI fact table holds one row per trip. GPS events were aggregated by trip before joining to preserve the fare totals.
+
+| City | Trips | Fare total (SAR) |
+|:--|--:|--:|
+| Riyadh | 25 | 585.00 |
+| Jeddah | 25 | 625.20 |
+| Dammam | 25 | 670.40 |
+| **Total** | **75** | **1,880.60** |
+
+The AI inputs use data available at the **06:05 Riyadh time** decision cutoff on June 4, 2026. Each city had eight eligible completed trips in the preceding 24 hours. The three future counts for the 07:00 prediction hour remain null with an `UNOBSERVED` status.
+
+The recovery drill preserved the previous release after a deliberate failure and matched all eight table hashes on rebuild.
 
 | Product | Rows | Export |
 |:--|--:|:--|
@@ -77,7 +86,22 @@ Use Google Colab's CPU runtime with Python 3.12 and Java 17. Start with a person
 | [Day 4 · Streaming and quality](../day04/STUDENT.ipynb) | `day03_handoff.zip` |
 | [Day 5 · Gold and delivery](../day05/STUDENT.ipynb) | `day04_handoff.zip` |
 
-The archives live under `MyDrive/Masar_Project/`. The Day 4 handoff was verified in a fresh workspace. The final release and handoff complete the five-day run. [Save and resume workflow](../docs/GIT_WORKFLOW.md)
+The archives live under `MyDrive/Masar_Project/`. On Day 5, the notebook restored the Day 4 archive into a separate workspace, then restored the final archive into a fresh folder and verified the selected release manifest and eight CSV hashes. [Save and resume workflow](../docs/GIT_WORKFLOW.md)
+
+## Rubric evidence
+
+| Assessment criterion | Evidence to inspect |
+|:--|:--|
+| Business problem, architecture and cost | [Pipeline architecture](#pipeline-architecture) · [Architecture and cost decision](DECISIONS.md) · [Scan measurements](BENCHMARKS.md) |
+| Bronze, ELT, Silver and dbt | [Source checks and Bronze](day01/LAB01_NOTES.md) · [Silver, late arrivals and dbt](day02/LAB03_NOTES.md) |
+| Delta reliability and corrections | [Rejected write, revision handling and history](day03/LAB04_NOTES.md) |
+| Event ingestion | [Kafka offsets, checkpoint restart and late events](day04/LAB05_NOTES.md) |
+| Quality, observability and governance | [Quality gate and quarantine](day04/LAB06_NOTES.md) · [Ownership, access, lineage and retention](GOVERNANCE.md) |
+| Gold, AI and BI consumers | [Product grains and keys](../day05/DATA_PRODUCTS.md) · [BI reconciliation and AI features](day05/LAB08_NOTES.md) |
+| Integration and reproducibility | [Run order and archives](#reproduce-or-resume) · [Release recovery drill](day05/LAB07_NOTES.md) |
+| Five daily answers | [Day 1](day01/REFLECTION.md) · [Day 2](day02/REFLECTION.md) · [Day 3](day03/REFLECTION.md) · [Day 4](day04/REFLECTION.md) · [Day 5](day05/REFLECTION.md) |
+
+[Official project rubric](../assessment/RUBRIC.md) · [Submission guide](../project/SUBMISSION.md)
 
 ## Dataset and limits
 
@@ -86,5 +110,7 @@ The archives live under `MyDrive/Masar_Project/`. The Day 4 handoff was verified
 ## Course credit
 
 Developed as part of **Modern Data Engineering for AI Systems (SDA-DSC-214)**, using course materials by **Meaad Al-Marri**. [SDAIA Academy](https://github.com/SDAIAAcademy). #SDAIAAcademy
+
+My implementation connects the five Colab runs through verified handoffs and records the reconciliation from raw receipts through the final BI and AI exports.
 
 Based on [the course repository](https://github.com/almiyead-rgb/masar-ai-data-engineering-ksu) and [the original Masar materials](https://github.com/almiyead-rgb/masar-modern-data-engineering).

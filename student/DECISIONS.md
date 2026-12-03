@@ -3,8 +3,13 @@
 Use a layered Mini-Lakehouse with Delta tables and separate compute/storage.
 Spark runs in the Colab CPU runtime. Active Delta writes use runtime-local storage;
 completed handoff archives are copied to Drive. GitHub holds code and readable evidence.
-Bronze retains raw deliveries. Silver standardizes and deduplicates trips. Gold will serve BI and AI outputs.
-Alternatives considered: a warehouse for curated reporting and a plain data lake of files.
+Bronze retains raw deliveries. Silver standardizes and deduplicates trips. Gold serves BI and AI outputs.
+
+| Architecture | Fit for the transport data |
+|:--|:--|
+| Data warehouse | Curated tables suit reporting. Raw CSV/JSON receipts and replay would need an ingestion or archive layer. |
+| File-based data lake | Raw files are easy to retain. The pipeline would need to manage typed tables, revisions and recovery separately. |
+| Delta Lakehouse | Raw ingestion and typed tables share a storage layer, with versioned corrections and recovery for the serving pipeline. |
 ## Reason and evidence
 The transport sources include CSV records and raw GPS JSON. Delta adds transactional
 table history and readback while preserving the original delivery values.
