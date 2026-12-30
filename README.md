@@ -10,6 +10,10 @@ An end-to-end mini-lakehouse for synthetic transport data. It turns trip files a
 
 ![Masar results from all five days. The BI release reconciled 75 trips totaling SAR 1,880.60 and 217 distinct GPS events from 219 Kafka receipts. The release verified eight tables and eight CSV exports. Three future targets are unobserved.](docs/media/masar-run-evidence.png)
 
+## Project overview
+
+Masar addresses a fictional transport company's data reliability problem: repeated trip deliveries, late GPS events, invalid records, and fare corrections can otherwise make BI reports inconsistent. The project builds a reproducible five-day pipeline with **PySpark, Delta Lake, dbt, Kafka, and Great Expectations**, from raw ingestion to verified BI tables and point-in-time AI features.
+
 ## Key results
 
 | Scenario | Observed result | Run evidence |
@@ -20,6 +24,25 @@ An end-to-end mini-lakehouse for synthetic transport data. It turns trip files a
 | Quality gate | Great Expectations rejected the **82-row batch**. The row policy quarantined **7** records with reasons, and the remaining **75** passed a separate validation. | [Quality report](student/results/day04/day01_bronze_3hbm9xz1/reports/day04_quality_latest.json) |
 | Fare correction | Delta Lake recorded an approved fare change from **SAR 18.00 to SAR 23.00**. The approved snapshot kept the same 75 corrected trips and totaled **SAR 1,880.60**. | [Delta transactions](student/results/day03/day01_bronze_3hbm9xz1/reports/day03_transactions.json) |
 | Gold recovery and serving | A failed candidate left the prior release readable. The recovery matched all eight table hashes, and serving verified **8 CSV exports**, **75 facts** and **3 unobserved future targets**. | [Recovery](student/results/day05/day01_bronze_3hbm9xz1/reports/day05_recovery.json) · [Serving report](student/results/day05/day01_bronze_3hbm9xz1/reports/day05_serving_latest.json) |
+
+## Technical pipeline
+
+```mermaid
+flowchart TD
+    T["Trip and driver files"] --> B["Bronze · raw Delta receipts"]
+    B --> S["Silver · typing, deduplication and dbt"]
+    S --> V["Quality gate · Great Expectations"]
+    V -->|Invalid rows| Q["Quarantine"]
+    V -->|Approved snapshot| G["Gold · verified release"]
+    P["GPS events"] --> K["Kafka"]
+    K --> C["Spark streaming · checkpoint"]
+    C --> D["Distinct GPS events"]
+    D --> G
+    G --> BI["BI facts and dimensions"]
+    G --> AI["Point-in-time AI features"]
+```
+
+The release verifies source provenance, late-arrival handling, business keys, quarantine decisions and recovery. It uses a fixed synthetic course dataset; production-scale performance and downstream model accuracy are outside the measured scope.
 
 ## Lab evidence
 
@@ -32,6 +55,19 @@ An end-to-end mini-lakehouse for synthetic transport data. It turns trip files a
 | 5 | Gold data products, BI, AI features and release recovery | [Release recovery](student/day05/LAB07_NOTES.md) · [BI and AI](student/day05/LAB08_NOTES.md) · [Reflection](student/day05/REFLECTION.md) |
 
 [Pipeline architecture](student/PROJECT_README.md#pipeline-architecture) · [Eight CSV exports](student/PROJECT_README.md#gold-bi-and-ai-delivery) · [Dataset and limits](student/PROJECT_README.md#dataset-and-limits)
+
+## Repository structure
+
+| Path | Contents |
+|---|---|
+| [Masar_Project.ipynb](Masar_Project.ipynb) | Main notebook: the complete five-day student implementation and captured outputs. |
+| [student/](student/) | Technical write-up, lab evidence, decisions and run results. |
+| [docs/media/](docs/media/) | Project results preview. |
+| [data/](data/) | Synthetic transport fixtures and data dictionary. |
+| [day01/](day01/) – [day05/](day05/) | Original daily course materials, labs and reference workflows. |
+| [day02/dbt/](day02/dbt/) | Native dbt transformations and data tests. |
+| [assessment/](assessment/) · [project/](project/) | Course rubric and project brief. |
+| [docs/](docs/) · [environment/](environment/) | Runtime setup, course documentation and environment configuration. |
 
 ## Run in Colab
 
